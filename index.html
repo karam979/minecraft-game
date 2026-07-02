@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minecraft JS — How to Play</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="landing">
+
+  <main class="intro">
+    <header class="intro-head">
+      <div class="dirt-strip" aria-hidden="true">
+        <span class="mini-tile tile-grass"></span>
+        <span class="mini-tile tile-tree"></span>
+        <span class="mini-tile tile-grass"></span>
+        <span class="mini-tile tile-dirt"></span>
+        <span class="mini-tile tile-rock"></span>
+        <span class="mini-tile tile-dirt"></span>
+      </div>
+      <p class="eyebrow">2D Sandbox</p>
+      <h1 class="logo">MINE<span>CRAFT</span></h1>
+      <p class="tagline">Chop, mine, dig. Collect your blocks and build the world back your way.</p>
+    </header>
+
+    <section class="panel rules">
+      <h2>The three tools</h2>
+      <p class="lead">Pick a tool, then click a matching tile. The wrong tool won't scratch it.</p>
+      <ul class="tool-list">
+        <li>
+          <span class="tool-badge">
+            <svg viewBox="0 0 24 24" class="tool-svg" aria-hidden="true"><path d="M13 3l6 3-2 3-4-2-2 4-2-1 3-6 1 0z" fill="#c9c9c9"/><rect x="9" y="9" width="2" height="11" fill="#6b4423"/></svg>
+          </span>
+          <div><strong>Axe</strong><span>Chops down <em>trees</em></span></div>
+        </li>
+        <li>
+          <span class="tool-badge">
+            <svg viewBox="0 0 24 24" class="tool-svg" aria-hidden="true"><path d="M4 6c5-3 11-3 16 0-4 0-6 1-8 3-2-2-4-3-8-3z" fill="#c9c9c9"/><rect x="11" y="8" width="2" height="12" fill="#6b4423"/></svg>
+          </span>
+          <div><strong>Pickaxe</strong><span>Breaks <em>rock</em></span></div>
+        </li>
+        <li>
+          <span class="tool-badge">
+            <svg viewBox="0 0 24 24" class="tool-svg" aria-hidden="true"><rect x="11" y="3" width="2" height="11" fill="#6b4423"/><path d="M8 12h8v3l-4 5-4-5z" fill="#c9c9c9"/></svg>
+          </span>
+          <div><strong>Shovel</strong><span>Digs <em>dirt</em></span></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="panel steps">
+      <h2>How a turn works</h2>
+      <ol>
+        <li>Click a tool in the toolbar — it lights up.</li>
+        <li>Click a tile in the world.</li>
+        <li>If the tile matches the tool, it's removed and dropped into your inventory.</li>
+        <li>Click an inventory slot, then an empty space, to place a block back.</li>
+      </ol>
+      <p class="hint">Stuck? Hit <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> to switch tools fast.</p>
+    </section>
+
+    <a class="btn btn-play" href="game.html">▶ Play</a>
+    <p class="foot">Weekend project · HTML · CSS · JavaScript</p>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,435 @@
+/* ------------------------------------------------------------------
+   Minecraft JS — styles
+   Palette and "block" bevel are shared between the landing page and
+   the game so everything feels like the same GUI.
+------------------------------------------------------------------ */
+
+:root {
+  --grass: #6aa84f;
+  --grass-dark: #4f7a3a;
+  --dirt: #8b5a2b;
+  --dirt-dark: #6b4423;
+  --rock: #8a8a8a;
+  --rock-dark: #6d6d6d;
+  --sky: #83b7e0;
+  --sky-dark: #6fa3cf;
+
+  --gui: #c6c6c6;        /* classic inventory gray */
+  --gui-dark: #373737;
+  --ink: #2b2b2b;
+  --accent: #ffd75e;     /* selection glow */
+
+  --tile: 44px;          /* one block, overridden on small screens */
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: #1d2b1a;
+  background-image:
+    radial-gradient(circle at 20% 10%, #2a3d25 0, transparent 40%),
+    radial-gradient(circle at 80% 90%, #253520 0, transparent 45%);
+  color: #e9e9e9;
+  font-family: "VT323", "Courier New", monospace;
+  font-size: 20px;
+  line-height: 1.35;
+  -webkit-font-smoothing: none;
+  image-rendering: pixelated;
+}
+
+/* The block bevel: light top-left edge, dark bottom-right edge.
+   Reused on tools, tiles, slots and buttons. */
+.block-bevel {
+  box-shadow:
+    inset 3px 3px 0 rgba(255, 255, 255, 0.30),
+    inset -3px -3px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- shared button ---------- */
+.btn {
+  display: inline-block;
+  font-family: "Press Start 2P", monospace;
+  font-size: 11px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--gui);
+  border: 0;
+  padding: 12px 16px;
+  cursor: pointer;
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.5),
+    inset -3px -3px 0 rgba(0, 0, 0, 0.4);
+  transition: transform 0.05s ease;
+}
+.btn:hover { background: #d4d4d4; }
+.btn:active { transform: translateY(2px); }
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.btn-play {
+  font-size: 18px;
+  padding: 20px 44px;
+  background: var(--grass);
+  color: #fff;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.4);
+}
+.btn-play:hover { background: #78b95b; }
+
+.btn-ghost { background: #4a4a4a; color: #f0f0f0; }
+.btn-ghost:hover { background: #565656; }
+
+.btn-reset { background: #b5533f; color: #fff; }
+.btn-reset:hover { background: #c76050; }
+
+/* ==================================================================
+   LANDING PAGE
+================================================================== */
+.landing { display: flex; justify-content: center; padding: 40px 20px 64px; }
+
+.intro { width: 100%; max-width: 720px; }
+
+.intro-head { text-align: center; margin-bottom: 36px; }
+
+.dirt-strip {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 24px;
+}
+.mini-tile {
+  width: 40px;
+  height: 40px;
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.28),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.32);
+}
+
+.eyebrow {
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--grass);
+  margin: 0 0 14px;
+}
+
+.logo {
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(28px, 8vw, 52px);
+  line-height: 1.15;
+  margin: 0;
+  color: #eaeaea;
+  text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.55);
+}
+.logo span { color: var(--grass); display: block; }
+
+.tagline {
+  font-size: 22px;
+  color: #c7d2c0;
+  margin: 18px auto 0;
+  max-width: 460px;
+}
+
+.panel {
+  background: var(--gui-dark);
+  border: 4px solid #202020;
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.08),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.5);
+  padding: 24px 28px;
+  margin-bottom: 22px;
+}
+.panel h2 {
+  font-family: "Press Start 2P", monospace;
+  font-size: 13px;
+  color: var(--accent);
+  margin: 0 0 14px;
+}
+.lead, .hint { color: #b9b9b9; }
+.lead { margin: 0 0 18px; }
+
+.tool-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.tool-list li { display: flex; align-items: center; gap: 16px; }
+.tool-list strong { display: block; font-size: 24px; color: #fff; }
+.tool-list span { color: #b0b0b0; }
+.tool-list em { color: var(--grass); font-style: normal; }
+
+.tool-badge {
+  flex: 0 0 auto;
+  width: 52px; height: 52px;
+  display: grid; place-items: center;
+  background: var(--gui);
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.5),
+    inset -3px -3px 0 rgba(0, 0, 0, 0.4);
+}
+.tool-badge .tool-svg { width: 32px; height: 32px; }
+
+.steps ol { margin: 0; padding-left: 26px; display: grid; gap: 8px; }
+.steps li { font-size: 21px; }
+.hint { margin: 16px 0 0; }
+
+kbd {
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+  background: var(--gui);
+  color: var(--ink);
+  padding: 4px 7px;
+  box-shadow: inset 1px 1px 0 #fff, inset -2px -2px 0 rgba(0,0,0,.4);
+}
+
+.intro .btn-play { display: block; width: fit-content; margin: 8px auto 0; }
+.foot {
+  text-align: center;
+  color: #7f8a79;
+  font-size: 16px;
+  margin-top: 28px;
+}
+
+/* ==================================================================
+   GAME
+================================================================== */
+.game-shell {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  grid-template-areas:
+    "top   top"
+    "tools tools"
+    "stat  stat"
+    "world inv";
+  gap: 16px;
+  align-items: start;
+}
+
+.topbar {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.title {
+  font-family: "Press Start 2P", monospace;
+  font-size: 16px;
+  color: #eaeaea;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+  margin: 0;
+}
+
+/* ---------- toolbar ---------- */
+.toolbar {
+  grid-area: tools;
+  display: flex;
+  gap: 10px;
+  background: var(--gui-dark);
+  padding: 10px;
+  border: 3px solid #202020;
+}
+.tool {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+  padding: 10px 6px 8px;
+  background: var(--gui);
+  border: 0;
+  cursor: pointer;
+  color: var(--ink);
+  font-family: "VT323", monospace;
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.5),
+    inset -3px -3px 0 rgba(0, 0, 0, 0.4);
+}
+.tool:active { transform: translateY(2px); }
+.tool:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.tool .tool-svg { width: 30px; height: 30px; }
+.tool-name { font-size: 19px; line-height: 1; }
+.tool-key {
+  position: absolute;
+  top: 3px; right: 4px;
+  font-size: 13px;
+  color: #6f6f6f;
+}
+.tool.selected {
+  background: var(--accent);
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.6),
+    inset -3px -3px 0 rgba(0, 0, 0, 0.35),
+    0 0 0 3px #b8871f;
+}
+
+/* ---------- status line ---------- */
+.status {
+  grid-area: stat;
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 19px;
+  color: #d8e2d2;
+  background: rgba(0, 0, 0, 0.25);
+  border-left: 4px solid var(--grass);
+  min-height: 1.4em;
+}
+.status.warn { border-left-color: #d98a3d; color: #f2d3a8; }
+
+/* ---------- world ---------- */
+.world {
+  grid-area: world;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 12), var(--tile));
+  gap: 0;
+  width: fit-content;
+  padding: 6px;
+  background: var(--sky);
+  border: 4px solid #202020;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.15);
+}
+
+.tile {
+  width: var(--tile);
+  height: var(--tile);
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+}
+.tile:focus-visible { outline: 3px solid #fff; outline-offset: -3px; z-index: 2; }
+
+/* mineable tiles get the raised block bevel; empty air does not */
+.tile-grass, .tile-dirt, .tile-rock, .tile-tree {
+  box-shadow:
+    inset 3px 3px 0 rgba(255, 255, 255, 0.22),
+    inset -3px -3px 0 rgba(0, 0, 0, 0.30);
+}
+
+/* ---------- tile textures ---------- */
+.tile-grass {
+  background-color: var(--grass);
+  background-image:
+    linear-gradient(var(--grass-dark) 22%, transparent 22%),
+    radial-gradient(var(--grass-dark) 18%, transparent 20%);
+  background-size: 100% 100%, 11px 11px;
+  background-position: 0 0, 3px 5px;
+}
+.tile-dirt {
+  background-color: var(--dirt);
+  background-image:
+    radial-gradient(var(--dirt-dark) 20%, transparent 22%),
+    radial-gradient(#9c6a3a 16%, transparent 18%);
+  background-size: 13px 13px, 10px 10px;
+  background-position: 0 0, 6px 7px;
+}
+.tile-rock {
+  background-color: var(--rock);
+  background-image:
+    radial-gradient(var(--rock-dark) 20%, transparent 22%),
+    radial-gradient(#a3a3a3 15%, transparent 18%);
+  background-size: 14px 14px, 9px 9px;
+  background-position: 0 0, 5px 6px;
+}
+.tile-tree {
+  background-color: var(--grass);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='7' y='9' width='2' height='6' fill='%236b4423'/%3E%3Crect x='4' y='2' width='8' height='7' fill='%233f7d34'/%3E%3Crect x='3' y='4' width='10' height='3' fill='%234a9040'/%3E%3Crect x='5' y='1' width='6' height='2' fill='%234a9040'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 88%;
+}
+.tile-empty {
+  background-color: var(--sky);
+  background-image: linear-gradient(var(--sky), var(--sky-dark));
+  cursor: pointer;
+}
+
+/* ---------- animations ---------- */
+@keyframes pop-in {
+  from { transform: scale(0.4); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+@keyframes pop-out {
+  from { transform: scale(1);   opacity: 1; }
+  to   { transform: scale(0.4); opacity: 0; }
+}
+.tile.placing { animation: pop-in 0.16s ease-out; }
+.tile.breaking { animation: pop-out 0.16s ease-in; }
+
+/* ---------- inventory ---------- */
+.inventory {
+  grid-area: inv;
+  background: var(--gui-dark);
+  border: 4px solid #202020;
+  padding: 14px;
+}
+.inv-title {
+  font-family: "Press Start 2P", monospace;
+  font-size: 12px;
+  color: var(--accent);
+  margin: 0 0 12px;
+}
+.inv-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+.inv-slot {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  background: #8b8b8b;
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.28),
+    inset -3px -3px 0 rgba(0, 0, 0, 0.4);
+}
+.inv-slot:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.inv-slot .swatch {
+  position: absolute;
+  inset: 6px;
+}
+.inv-slot .count {
+  position: absolute;
+  right: 3px; bottom: 1px;
+  font-size: 18px;
+  color: #fff;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.7);
+}
+.inv-slot.selected {
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.4),
+    inset -3px -3px 0 rgba(0, 0, 0, 0.35),
+    0 0 0 3px var(--accent);
+}
+.inv-empty { color: #8a8a8a; font-size: 17px; margin: 12px 2px 0; }
+
+/* ==================================================================
+   RESPONSIVE
+================================================================== */
+@media (max-width: 760px) {
+  :root { --tile: 30px; }
+  .game-shell {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "top"
+      "tools"
+      "stat"
+      "world"
+      "inv";
+  }
+  .world { margin: 0 auto; }
+  .inventory { max-width: 320px; }
+  .inv-slots { grid-template-columns: repeat(5, 1fr); }
+}
+
+@media (max-width: 420px) {
+  :root { --tile: 24px; }
+  body { font-size: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile.placing, .tile.breaking { animation: none; }
+  .btn, .tool { transition: none; }
+}
