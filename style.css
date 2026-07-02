@@ -200,3 +200,9 @@ body {
   font-size: 14px;
   font-weight: bold;
 }
+
+.credit {
+  margin-top: 25px;
+  color: #ccc;
+  font-size: 15px;
+}
