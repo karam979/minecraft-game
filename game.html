@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minecraft</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="header">
+    <a href="index.html" class="back">Menu</a>
+    <h1>Minecraft</h1>
+    <button id="resetBtn">Reset</button>
+  </div>
+
+  <!-- choose the world size -->
+  <div class="size-controls">
+    <span>World size:</span>
+    Width
+    <input type="number" id="widthInput" min="5" max="20" value="10">
+    Height
+    <input type="number" id="heightInput" min="3" max="10" value="5">
+    <button id="newWorldBtn">New World</button>
+  </div>
+
+  <!-- toolbar -->
+  <div class="toolbar">
+    <button class="tool" id="axe">🪓 Axe</button>
+    <button class="tool" id="pickaxe">⛏️ Pickaxe</button>
+    <button class="tool" id="shovel">🥄 Shovel</button>
+  </div>
+
+  <p id="message">Pick a tool to start.</p>
+
+  <!-- world (tiles are made by JS) -->
+  <div id="world"></div>
+
+  <!-- inventory -->
+  <div class="inventory">
+    <h2>Inventory</h2>
+    <div id="inventory"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

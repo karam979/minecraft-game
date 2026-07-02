@@ -1,0 +1,202 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #2e3d24;
+  color: white;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+}
+
+/* ---------- landing page ---------- */
+.landing {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.landing h1 {
+  font-size: 48px;
+  margin-bottom: 5px;
+}
+
+.sub {
+  color: #ccc;
+  margin-top: 0;
+}
+
+.box {
+  background-color: #3d4f2f;
+  border: 3px solid #1e2915;
+  padding: 15px 20px;
+  margin: 20px 0;
+  text-align: left;
+}
+
+.box h2 {
+  margin-top: 0;
+}
+
+.box ul, .box ol {
+  line-height: 1.8;
+}
+
+.play-btn {
+  display: inline-block;
+  background-color: #6aa84f;
+  color: white;
+  text-decoration: none;
+  font-size: 22px;
+  padding: 12px 40px;
+  border: 3px solid #3d5c2c;
+}
+
+.play-btn:hover {
+  background-color: #7bb85e;
+}
+
+/* ---------- game header ---------- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 700px;
+  margin: 0 auto 15px auto;
+}
+
+.header h1 {
+  margin: 0;
+}
+
+.back {
+  color: white;
+  text-decoration: none;
+  background-color: #555;
+  padding: 8px 14px;
+  border: 2px solid #333;
+}
+
+#resetBtn {
+  background-color: #b5533f;
+  color: white;
+  border: 2px solid #7a3527;
+  padding: 8px 14px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* ---------- toolbar ---------- */
+.toolbar {
+  margin-bottom: 10px;
+}
+
+.tool {
+  font-size: 16px;
+  padding: 10px 18px;
+  margin: 0 4px;
+  background-color: #ddd;
+  color: black;
+  border: 3px solid #888;
+  cursor: pointer;
+}
+
+/* highlight the selected tool */
+.tool.selected {
+  background-color: #ffd75e;
+  border-color: #b8871f;
+}
+
+#message {
+  font-size: 18px;
+  min-height: 22px;
+}
+
+/* ---------- size controls ---------- */
+.size-controls {
+  margin-bottom: 12px;
+}
+
+.size-controls span {
+  font-weight: bold;
+  margin-right: 6px;
+}
+
+.size-controls input {
+  width: 55px;
+  padding: 4px;
+  font-size: 15px;
+  margin: 0 8px 0 2px;
+}
+
+#newWorldBtn {
+  background-color: #6aa84f;
+  color: white;
+  border: 2px solid #3d5c2c;
+  padding: 6px 14px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* ---------- world ---------- */
+#world {
+  display: inline-grid;
+  /* the number of columns is set by JavaScript when the world is drawn */
+  grid-template-columns: repeat(10, 40px);
+  gap: 2px;
+  background-color: #87ceeb;
+  padding: 5px;
+  border: 4px solid #333;
+}
+
+.tile {
+  width: 40px;
+  height: 40px;
+  border: none;
+  cursor: pointer;
+  font-size: 24px;
+}
+
+/* tile colors */
+.grass { background-color: #6aa84f; }
+.dirt  { background-color: #8b5a2b; }
+.rock  { background-color: #8a8a8a; }
+.tree  { background-color: #6aa84f; }
+.empty { background-color: #87ceeb; }
+
+/* ---------- inventory ---------- */
+.inventory {
+  margin-top: 20px;
+}
+
+#inventory {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.inv-item {
+  width: 55px;
+  height: 55px;
+  border: 3px solid #888;
+  background-color: #ccc;
+  cursor: pointer;
+  font-size: 24px;
+  color: black;
+  position: relative;
+}
+
+/* show the tile color on the inventory box (these beat the plain
+   .inv-item background because they use two classes) */
+.inv-item.grass { background-color: #6aa84f; }
+.inv-item.dirt  { background-color: #8b5a2b; }
+.inv-item.rock  { background-color: #8a8a8a; }
+.inv-item.tree  { background-color: #6aa84f; }
+
+.inv-item.selected {
+  border-color: #ffd75e;
+}
+
+.inv-item .num {
+  position: absolute;
+  bottom: 2px;
+  right: 4px;
+  font-size: 14px;
+  font-weight: bold;
+}
